@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
+import ContactUs from './pages/ContactUs';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -16,10 +17,12 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Landing Page */}
+        {/* Public Pages */}
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/about" element={<Navigate to="/about-us" replace />} />
+        <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
 
         {/* Admin Login */}
         <Route path="/admin/login" element={<AdminLogin />} />

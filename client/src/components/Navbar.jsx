@@ -6,6 +6,7 @@ export default function Navbar({ settings, onContactClick }) {
   const companyName = settings?.company_name || 'EDUNEXTG HEALTHCARE PVT. LTD.';
   const location = useLocation();
   const isAboutPage = location.pathname === '/about-us' || location.pathname === '/about';
+  const isContactPage = location.pathname === '/contact-us' || location.pathname === '/contact';
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
@@ -30,7 +31,7 @@ export default function Navbar({ settings, onContactClick }) {
             <Link 
               to="/" 
               className={`text-sm font-semibold transition-colors ${
-                !isAboutPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
+                !isAboutPage && !isContactPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
               }`}
             >
               Home
@@ -75,12 +76,16 @@ export default function Navbar({ settings, onContactClick }) {
               Testimonials
             </a>
 
-            <button 
-              onClick={onContactClick}
-              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors cursor-pointer"
+            <Link 
+              to="/contact-us"
+              className={`text-sm font-semibold transition-colors ${
+                isContactPage 
+                  ? 'text-teal-600 pb-1 border-b-2 border-teal-600' 
+                  : 'text-slate-600 hover:text-teal-600'
+              }`}
             >
               Contact Us
-            </button>
+            </Link>
           </nav>
 
           {/* Portal Login Button */}

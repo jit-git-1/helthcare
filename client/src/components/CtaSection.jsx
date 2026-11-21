@@ -1,5 +1,6 @@
 import React from 'react';
-import { Mail, Phone, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 export default function CtaSection({ settings, onContactClick }) {
   const whyTitle = settings?.why_choose_title || 'Why Choose Us?';
@@ -28,13 +29,13 @@ export default function CtaSection({ settings, onContactClick }) {
               {ctaText}
             </p>
 
-            <button
-              onClick={onContactClick}
+            <Link
+              to="/contact-us"
               className="shrink-0 inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-teal-800 bg-white hover:bg-cyan-50 shadow-lg shadow-teal-900/20 hover:shadow-xl hover:scale-105 active:scale-98 transition-all cursor-pointer"
             >
               <span>{ctaBtnText}</span>
               <ArrowRight className="w-4 h-4 text-teal-700" />
-            </button>
+            </Link>
           </div>
 
         </div>

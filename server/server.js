@@ -329,6 +329,30 @@ app.delete('/api/inquiries/:id', async (req, res) => {
   }
 });
 
+// =================== NEWSLETTER ===================
+app.post('/api/newsletter', async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    await pool.query(
+      `CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        email VARCHAR(255) UNIQUE NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;`
+    );
+    await pool.query(
+      'INSERT INTO newsletter_subscribers (email) VALUES (?) ON DUPLICATE KEY UPDATE email=email',
+      [email]
+    );
+    res.json({ message: 'Subscribed to newsletter successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // =================== AUTH ===================
 app.post('/api/auth/login', async (req, res) => {
   try {
