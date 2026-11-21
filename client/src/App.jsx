@@ -1,0 +1,40 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Home from './pages/Home';
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminLayout from './pages/admin/AdminLayout';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminSettings from './pages/admin/AdminSettings';
+import AdminProducts from './pages/admin/AdminProducts';
+import AdminPartners from './pages/admin/AdminPartners';
+import AdminServices from './pages/admin/AdminServices';
+import AdminInquiries from './pages/admin/AdminInquiries';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public Landing Page */}
+        <Route path="/" element={<Home />} />
+
+        {/* Admin Login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* Protected Admin Portal */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="settings" element={<AdminSettings />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="partners" element={<AdminPartners />} />
+          <Route path="services" element={<AdminServices />} />
+          <Route path="inquiries" element={<AdminInquiries />} />
+        </Route>
+
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

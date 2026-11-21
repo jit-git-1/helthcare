@@ -1,0 +1,64 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { UserCheck, ShieldCheck, PhoneCall, Building2 } from 'lucide-react';
+
+export default function Navbar({ settings, onContactClick }) {
+  const companyName = settings?.company_name || 'EDUNEXTG HEALTHCARE PVT. LTD.';
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo & Company Name */}
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
+              <Building2 className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <span className="text-xs font-semibold tracking-wider text-teal-600 uppercase block">Healthcare Logistics</span>
+              <span className="font-extrabold text-slate-800 text-sm sm:text-base tracking-tight leading-tight block">
+                {companyName}
+              </span>
+            </div>
+          </Link>
+
+          {/* Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8">
+            <a href="#home" className="text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors">
+              Home
+            </a>
+            <a href="#products" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+              Products
+            </a>
+            <a href="#partners" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+              Partners
+            </a>
+            <a href="#about" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+              About Us
+            </a>
+            <a href="#services" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+              Services
+            </a>
+            <button 
+              onClick={onContactClick}
+              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors cursor-pointer"
+            >
+              Contact Us
+            </button>
+          </nav>
+
+          {/* Portal Login Button */}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-teal-500 via-teal-600 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/25 transition-all hover:shadow-lg hover:shadow-teal-500/35 hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <UserCheck className="w-4 h-4" />
+              <span>Portal Login</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
