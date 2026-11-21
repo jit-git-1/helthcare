@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
+import AboutUs from './pages/AboutUs';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -17,6 +18,8 @@ function App() {
       <Routes>
         {/* Public Landing Page */}
         <Route path="/" element={<Home />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/about" element={<Navigate to="/about-us" replace />} />
 
         {/* Admin Login */}
         <Route path="/admin/login" element={<AdminLogin />} />

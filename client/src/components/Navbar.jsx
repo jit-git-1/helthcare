@@ -1,14 +1,17 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { UserCheck, ShieldCheck, PhoneCall, Building2 } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { UserCheck, ShieldCheck, Building2 } from 'lucide-react';
 
 export default function Navbar({ settings, onContactClick }) {
   const companyName = settings?.company_name || 'EDUNEXTG HEALTHCARE PVT. LTD.';
+  const location = useLocation();
+  const isAboutPage = location.pathname === '/about-us' || location.pathname === '/about';
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
+          
           {/* Logo & Company Name */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
@@ -23,25 +26,55 @@ export default function Navbar({ settings, onContactClick }) {
           </Link>
 
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#home" className="text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors">
+          <nav className="hidden md:flex items-center gap-7">
+            <Link 
+              to="/" 
+              className={`text-sm font-semibold transition-colors ${
+                !isAboutPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
+              }`}
+            >
               Home
-            </a>
-            <a href="#products" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+            </Link>
+
+            <a 
+              href="/#products" 
+              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
+            >
               Products
             </a>
-            <a href="#partners" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+
+            <a 
+              href="/#partners" 
+              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
+            >
               Partners
             </a>
-            <a href="#about" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+
+            <Link 
+              to="/about-us" 
+              className={`text-sm font-semibold transition-colors ${
+                isAboutPage 
+                  ? 'text-teal-600 pb-1 border-b-2 border-teal-600' 
+                  : 'text-slate-600 hover:text-teal-600'
+              }`}
+            >
               About Us
-            </a>
-            <a href="#services" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+            </Link>
+
+            <a 
+              href="/#services" 
+              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
+            >
               Services
             </a>
-            <a href="#testimonials" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+
+            <a 
+              href="/#testimonials" 
+              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
+            >
               Testimonials
             </a>
+
             <button 
               onClick={onContactClick}
               className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors cursor-pointer"
@@ -60,6 +93,7 @@ export default function Navbar({ settings, onContactClick }) {
               <span>Portal Login</span>
             </Link>
           </div>
+
         </div>
       </div>
     </header>
