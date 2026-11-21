@@ -95,6 +95,22 @@ async function initDatabase() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     `);
 
+    // 7. Testimonials Table
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS testimonials (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        name VARCHAR(255) NOT NULL,
+        designation VARCHAR(255) NOT NULL,
+        organization VARCHAR(255) DEFAULT '',
+        rating INT DEFAULT 5,
+        content TEXT NOT NULL,
+        avatar_url TEXT,
+        sort_order INT DEFAULT 0,
+        is_active BOOLEAN DEFAULT TRUE,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    `);
+
     // Check if site_settings has data
     const [settings] = await pool.query('SELECT COUNT(*) as cnt FROM site_settings');
     if (settings[0].cnt === 0) {

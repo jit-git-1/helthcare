@@ -6,6 +6,7 @@ import {
   Package,
   Handshake,
   Wrench,
+  MessageSquareQuote,
   Inbox,
   LogOut,
   ExternalLink,
@@ -40,6 +41,7 @@ export default function AdminLayout() {
     { label: 'Manage Products', path: '/admin/products', icon: Package },
     { label: 'Manage Partners', path: '/admin/partners', icon: Handshake },
     { label: 'Manage Services', path: '/admin/services', icon: Wrench },
+    { label: 'Manage Testimonials', path: '/admin/testimonials', icon: MessageSquareQuote },
     { label: 'Inquiries Inbox', path: '/admin/inquiries', icon: Inbox },
   ];
 

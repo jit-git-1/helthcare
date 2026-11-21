@@ -245,6 +245,53 @@ app.get('/api/inquiries', async (req, res) => {
   }
 });
 
+// =================== TESTIMONIALS ===================
+app.get('/api/testimonials', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM testimonials ORDER BY sort_order ASC, id ASC');
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/testimonials', async (req, res) => {
+  try {
+    const { name, designation, organization, rating, content, avatar_url, sort_order, is_active } = req.body;
+    const [result] = await pool.query(
+      'INSERT INTO testimonials (name, designation, organization, rating, content, avatar_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [name, designation, organization || '', rating || 5, content, avatar_url || '', sort_order || 0, is_active !== false]
+    );
+    res.status(201).json({ id: result.insertId, message: 'Testimonial created' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/testimonials/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, designation, organization, rating, content, avatar_url, sort_order, is_active } = req.body;
+    await pool.query(
+      'UPDATE testimonials SET name = ?, designation = ?, organization = ?, rating = ?, content = ?, avatar_url = ?, sort_order = ?, is_active = ? WHERE id = ?',
+      [name, designation, organization, rating, content, avatar_url, sort_order, is_active, id]
+    );
+    res.json({ message: 'Testimonial updated' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/testimonials/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await pool.query('DELETE FROM testimonials WHERE id = ?', [id]);
+    res.json({ message: 'Testimonial deleted' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post('/api/inquiries', async (req, res) => {
   try {
     const { name, email, phone, company, message } = req.body;

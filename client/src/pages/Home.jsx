@@ -6,6 +6,7 @@ import ProductsSection from '../components/ProductsSection';
 import PartnersSection from '../components/PartnersSection';
 import AboutSection from '../components/AboutSection';
 import ServicesSection from '../components/ServicesSection';
+import TestimonialsSection from '../components/TestimonialsSection';
 import CtaSection from '../components/CtaSection';
 import Footer from '../components/Footer';
 import ContactModal from '../components/ContactModal';
@@ -16,6 +17,7 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [partners, setPartners] = useState([]);
   const [services, setServices] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
@@ -26,17 +28,19 @@ export default function Home() {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [settRes, prodRes, partRes, servRes] = await Promise.all([
+      const [settRes, prodRes, partRes, servRes, testRes] = await Promise.all([
         api.get('/site-settings'),
         api.get('/products'),
         api.get('/partners'),
-        api.get('/services')
+        api.get('/services'),
+        api.get('/testimonials')
       ]);
 
       setSettings(settRes.data);
       setProducts(prodRes.data);
       setPartners(partRes.data);
       setServices(servRes.data);
+      setTestimonials(testRes.data);
     } catch (err) {
       console.error('Failed to load page data:', err);
     } finally {
@@ -63,6 +67,7 @@ export default function Home() {
         <PartnersSection partners={partners} />
         <AboutSection settings={settings} onContactClick={() => setIsContactOpen(true)} />
         <ServicesSection services={services} />
+        <TestimonialsSection testimonials={testimonials} />
         <CtaSection settings={settings} onContactClick={() => setIsContactOpen(true)} />
       </main>
 

@@ -39,6 +39,9 @@ export default function Navbar({ settings, onContactClick }) {
             <a href="#services" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
               Services
             </a>
+            <a href="#testimonials" className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+              Testimonials
+            </a>
             <button 
               onClick={onContactClick}
               className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors cursor-pointer"

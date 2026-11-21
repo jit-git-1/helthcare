@@ -5,6 +5,7 @@ import {
   Package, 
   Handshake, 
   Wrench, 
+  MessageSquareQuote,
   Inbox, 
   ArrowUpRight, 
   CheckCircle, 
@@ -19,6 +20,7 @@ export default function AdminDashboard() {
     products: 0,
     partners: 0,
     services: 0,
+    testimonials: 0,
     inquiries: 0
   });
   const [recentInquiries, setRecentInquiries] = useState([]);
@@ -32,10 +34,11 @@ export default function AdminDashboard() {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [prodRes, partRes, servRes, inqRes, settRes] = await Promise.all([
+      const [prodRes, partRes, servRes, testRes, inqRes, settRes] = await Promise.all([
         api.get('/products'),
         api.get('/partners'),
         api.get('/services'),
+        api.get('/testimonials'),
         api.get('/inquiries'),
         api.get('/site-settings')
       ]);
@@ -44,6 +47,7 @@ export default function AdminDashboard() {
         products: prodRes.data.length,
         partners: partRes.data.length,
         services: servRes.data.length,
+        testimonials: testRes.data.length,
         inquiries: inqRes.data.length
       });
       setRecentInquiries(inqRes.data.slice(0, 5));
@@ -74,60 +78,74 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Products</p>
-            <h3 className="text-3xl font-extrabold text-slate-800 mt-1">{stats.products}</h3>
+            <h3 className="text-2xl font-extrabold text-slate-800 mt-1">{stats.products}</h3>
             <Link to="/admin/products" className="text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1 mt-2">
-              <span>Manage catalog</span>
+              <span>Catalog</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
-            <Package className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+            <Package className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Partners</p>
-            <h3 className="text-3xl font-extrabold text-slate-800 mt-1">{stats.partners}</h3>
+            <h3 className="text-2xl font-extrabold text-slate-800 mt-1">{stats.partners}</h3>
             <Link to="/admin/partners" className="text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1 mt-2">
-              <span>Manage brands</span>
+              <span>Brands</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
-            <Handshake className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+            <Handshake className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</p>
-            <h3 className="text-3xl font-extrabold text-slate-800 mt-1">{stats.services}</h3>
+            <h3 className="text-2xl font-extrabold text-slate-800 mt-1">{stats.services}</h3>
             <Link to="/admin/services" className="text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1 mt-2">
-              <span>Manage services</span>
+              <span>Services</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <Wrench className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <Wrench className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Inquiries</p>
-            <h3 className="text-3xl font-extrabold text-slate-800 mt-1">{stats.inquiries}</h3>
-            <Link to="/admin/inquiries" className="text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1 mt-2">
-              <span>View inbox</span>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Testimonials</p>
+            <h3 className="text-2xl font-extrabold text-slate-800 mt-1">{stats.testimonials}</h3>
+            <Link to="/admin/testimonials" className="text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1 mt-2">
+              <span>Reviews</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <Inbox className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+            <MessageSquareQuote className="w-5 h-5" />
+          </div>
+        </div>
+
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Inquiries</p>
+            <h3 className="text-2xl font-extrabold text-slate-800 mt-1">{stats.inquiries}</h3>
+            <Link to="/admin/inquiries" className="text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1 mt-2">
+              <span>Inbox</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <Inbox className="w-5 h-5" />
           </div>
         </div>
       </div>

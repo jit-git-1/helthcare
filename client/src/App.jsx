@@ -8,6 +8,7 @@ import AdminSettings from './pages/admin/AdminSettings';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminPartners from './pages/admin/AdminPartners';
 import AdminServices from './pages/admin/AdminServices';
+import AdminTestimonials from './pages/admin/AdminTestimonials';
 import AdminInquiries from './pages/admin/AdminInquiries';
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           <Route path="products" element={<AdminProducts />} />
           <Route path="partners" element={<AdminPartners />} />
           <Route path="services" element={<AdminServices />} />
+          <Route path="testimonials" element={<AdminTestimonials />} />
           <Route path="inquiries" element={<AdminInquiries />} />
         </Route>
 
