@@ -97,38 +97,59 @@ export default function ContactUs() {
 
       <main className="grow">
         
-        {/* ================= 1. Top Hero Section with Arch Picture ================= */}
-        <section className="relative overflow-hidden bg-gradient-to-r from-[#0d2f35] via-[#103d45] to-[#0a232b] text-white py-14 sm:py-20 lg:py-24">
+        {/* ================= 1. Top Hero Section with Full Background Image Banner ================= */}
+        <section className="relative overflow-hidden bg-slate-900 text-white py-16 sm:py-24 lg:py-28">
+          {/* Full-width Background Image */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transform transition-transform duration-1000"
+            style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1920&q=80')`
+            }}
+          />
+
+          {/* Deep Teal & Navy Gradient Overlay for optimal readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071e22]/95 via-[#0b2f36]/90 to-[#071a1e]/95 backdrop-blur-[1px]"></div>
+          
+          {/* Subtle Ambient Radial Glow */}
+          <div className="absolute inset-0 bg-radial from-teal-500/15 via-transparent to-transparent pointer-events-none"></div>
+
+          {/* Content Container */}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="max-w-3xl space-y-5">
               
-              {/* Left Column: Heading & Description */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-300 text-xs font-semibold">
-                  <Link to="/" className="hover:text-white transition-colors">Home</Link>
-                  <ChevronRight className="w-3.5 h-3.5 text-teal-400" />
-                  <span className="text-white">Contact Us</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-                  Contact Us
-                </h1>
-
-                <p className="text-slate-300 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
-                  Have questions about medicine distribution, bulk pharmacy supplies, or specialized cold-chain logistics? Our experienced healthcare supply team is here to assist you.
-                </p>
+              {/* Breadcrumb Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-teal-300 text-xs font-semibold shadow-sm">
+                <Link to="/" className="hover:text-white transition-colors">Home</Link>
+                <ChevronRight className="w-3.5 h-3.5 text-teal-400" />
+                <span className="text-white">Contact Us</span>
               </div>
 
-              {/* Right Column: Distinctive Arched Picture Frame */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="relative w-64 sm:w-72 lg:w-80 h-80 sm:h-96 rounded-t-full rounded-b-3xl overflow-hidden border-4 border-teal-500/30 shadow-2xl shadow-teal-950/50 bg-[#0d282e]">
-                  <img
-                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
-                    alt="Healthcare Logistics Facility"
-                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
-                  />
-                  {/* Subtle gradient vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a232b]/60 via-transparent to-transparent"></div>
+              {/* Title */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                Contact{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-teal-300 to-cyan-300">
+                  Us
+                </span>
+              </h1>
+
+              {/* Subtitle */}
+              <p className="text-slate-200 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl">
+                Have questions about medicine distribution, bulk pharmacy supplies, or specialized cold-chain logistics? Our experienced healthcare supply specialists are ready to assist you.
+              </p>
+
+              {/* Quick Info Badges inside Banner */}
+              <div className="pt-4 flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 text-xs sm:text-sm font-medium text-teal-100">
+                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                  <span>Response within 24 Hours</span>
+                </div>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 text-xs sm:text-sm font-medium text-teal-100">
+                  <Phone className="w-4 h-4 text-teal-300" />
+                  <span>{phone}</span>
+                </div>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 text-xs sm:text-sm font-medium text-teal-100">
+                  <MapPin className="w-4 h-4 text-teal-300" />
+                  <span>Pan-India Logistics</span>
                 </div>
               </div>
 
