@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Award, Truck, ShieldCheck } from 'lucide-react';
 
 export default function AboutSection({ settings, onContactClick }) {
   const [showDetails, setShowDetails] = useState(false);
+  const location = useLocation();
+  const isAlreadyAboutPage = location.pathname === '/about-us' || location.pathname === '/about';
 
   const title = settings?.about_title || 'About Us';
   const subtitle = settings?.about_subtitle || 'Committed to Better Healthcare';
@@ -52,13 +55,23 @@ export default function AboutSection({ settings, onContactClick }) {
             </div>
 
             <div className="pt-4">
-              <button
-                onClick={() => setShowDetails(!showDetails)}
-                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/20 transition-all hover:shadow-lg hover:shadow-teal-500/30 hover:gap-4 group cursor-pointer"
-              >
-                <span>{btnText}</span>
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-              </button>
+              {!isAlreadyAboutPage ? (
+                <Link
+                  to="/about-us"
+                  className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/20 transition-all hover:shadow-lg hover:shadow-teal-500/30 hover:gap-4 group cursor-pointer"
+                >
+                  <span>{btnText}</span>
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setShowDetails(!showDetails)}
+                  className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/20 transition-all hover:shadow-lg hover:shadow-teal-500/30 hover:gap-4 group cursor-pointer"
+                >
+                  <span>{showDetails ? 'Show Less' : btnText}</span>
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </button>
+              )}
             </div>
 
             {/* Expandable info block */}
