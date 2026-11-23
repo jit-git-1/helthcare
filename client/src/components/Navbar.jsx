@@ -5,6 +5,7 @@ import { UserCheck, ShieldCheck, Building2 } from 'lucide-react';
 export default function Navbar({ settings, onContactClick }) {
   const companyName = settings?.company_name || 'EDUNEXTG HEALTHCARE PVT. LTD.';
   const location = useLocation();
+  const isProductPage = location.pathname === '/products';
   const isAboutPage = location.pathname === '/about-us' || location.pathname === '/about';
   const isContactPage = location.pathname === '/contact-us' || location.pathname === '/contact';
 
@@ -31,18 +32,22 @@ export default function Navbar({ settings, onContactClick }) {
             <Link 
               to="/" 
               className={`text-sm font-semibold transition-colors ${
-                !isAboutPage && !isContactPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
+                !isAboutPage && !isContactPage && !isProductPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
               }`}
             >
               Home
             </Link>
 
-            <a 
-              href="/#products" 
-              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
+            <Link 
+              to="/products" 
+              className={`text-sm font-semibold transition-colors ${
+                isProductPage 
+                  ? 'text-teal-600 pb-1 border-b-2 border-teal-600' 
+                  : 'text-slate-600 hover:text-teal-600'
+              }`}
             >
               Products
-            </a>
+            </Link>
 
             <a 
               href="/#services" 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Package, ChevronRight, CheckCircle2 } from 'lucide-react';
 
 export default function ProductsSection({ products = [] }) {
@@ -69,15 +70,12 @@ export default function ProductsSection({ products = [] }) {
 
         {/* View All Products Button */}
         <div className="mt-12 text-center">
-          <button
-            onClick={() => {
-              const el = document.getElementById('products');
-              el?.scrollIntoView({ behavior: 'smooth' });
-            }}
+          <Link
+            to="/products"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/20 transition-all hover:shadow-lg hover:shadow-teal-500/30 active:scale-98 cursor-pointer"
           >
             <span>View All Products</span>
-          </button>
+          </Link>
         </div>
 
         {/* Modal for product details */}
