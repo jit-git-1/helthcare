@@ -27,7 +27,7 @@ export default function Navbar({ settings, onContactClick }) {
           </Link>
 
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-8">
             <Link 
               to="/" 
               className={`text-sm font-semibold transition-colors ${
@@ -45,10 +45,10 @@ export default function Navbar({ settings, onContactClick }) {
             </a>
 
             <a 
-              href="/#partners" 
+              href="/#services" 
               className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
             >
-              Partners
+              Services
             </a>
 
             <Link 
@@ -61,20 +61,6 @@ export default function Navbar({ settings, onContactClick }) {
             >
               About Us
             </Link>
-
-            <a 
-              href="/#services" 
-              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
-            >
-              Services
-            </a>
-
-            <a 
-              href="/#testimonials" 
-              className="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors"
-            >
-              Testimonials
-            </a>
 
             <Link 
               to="/contact-us"
