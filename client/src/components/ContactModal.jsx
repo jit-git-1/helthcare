@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import api from '../api';
-import { Mail, Phone, Building, User, Send, CheckCircle2, AlertCircle, X, Sparkles } from 'lucide-react';
+import { Mail, Phone, Building, User, Send, CheckCircle2, AlertCircle, X, Sparkles, Package } from 'lucide-react';
 
-export default function ContactModal({ isOpen, onClose, settings }) {
+export default function ContactModal({ isOpen, onClose, settings, initialProduct = '' }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -14,6 +14,30 @@ export default function ContactModal({ isOpen, onClose, settings }) {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (isOpen) {
+      if (initialProduct) {
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          message: `Inquiry for ${initialProduct}: Please share bulk pricing, minimum order quantities, and batch availability.`
+        });
+      } else {
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          message: ''
+        });
+      }
+      setError('');
+      setSuccess(false);
+    }
+  }, [isOpen, initialProduct]);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
@@ -24,7 +48,6 @@ export default function ContactModal({ isOpen, onClose, settings }) {
     try {
       await api.post('/inquiries', formData);
       setSuccess(true);
-      setFormData({ name: '', email: '', phone: '', company: '', message: '' });
       setTimeout(() => {
         setSuccess(false);
         onClose();
@@ -56,15 +79,25 @@ export default function ContactModal({ isOpen, onClose, settings }) {
 
         {/* Modal Header */}
         <div className="text-center mb-6 pt-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-teal-600" />
-            <span>Fast Response</span>
-          </div>
+          {initialProduct ? (
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold shadow-xs mb-2">
+              <Package className="w-3.5 h-3.5 text-teal-600" />
+              <span>Product Inquiry: {initialProduct}</span>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+              <span>Fast Response</span>
+            </div>
+          )}
+
           <h3 className="text-2xl font-extrabold text-[#0a2540] tracking-tight">
-            Contact With Us
+            {initialProduct ? `Inquire About ${initialProduct}` : 'Contact With Us'}
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-            Fill out the details below. Our healthcare distribution team will reach out to you promptly.
+            {initialProduct 
+              ? 'Send your inquiry for this medicine. Our pharmaceutical distribution team will reply with wholesale quotes.' 
+              : 'Fill out the details below. Our healthcare distribution team will reach out to you promptly.'}
           </p>
         </div>
 
@@ -75,7 +108,7 @@ export default function ContactModal({ isOpen, onClose, settings }) {
             </div>
             <h4 className="text-lg font-extrabold text-[#0a2540]">Inquiry Submitted!</h4>
             <p className="text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
-              Thank you for reaching out. Your message has been sent to our administration team.
+              Your inquiry has been successfully sent to the admin team. We will review and contact you shortly.
             </p>
           </div>
         ) : (

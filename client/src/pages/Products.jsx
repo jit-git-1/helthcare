@@ -25,7 +25,14 @@ export default function Products() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [inquireModalOpen, setInquireModalOpen] = useState(false);
+  const [inquireProductName, setInquireProductName] = useState('');
   const [isContactOpen, setIsContactOpen] = useState(false);
+
+  const handleOpenInquire = (productName) => {
+    setInquireProductName(productName);
+    setInquireModalOpen(true);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -249,13 +256,13 @@ export default function Products() {
                           View Details
                         </button>
                         
-                        <Link
-                          to="/contact-us"
+                        <button
+                          onClick={() => handleOpenInquire(p.name)}
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-sm shadow-teal-500/20 hover:shadow-md transition-all cursor-pointer"
                         >
                           <span>Inquire</span>
                           <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        </button>
                       </div>
 
                     </div>
@@ -313,13 +320,17 @@ export default function Products() {
                 >
                   Close
                 </button>
-                <Link
-                  to="/contact-us"
+                <button
+                  onClick={() => {
+                    const name = selectedProduct.name;
+                    setSelectedProduct(null);
+                    handleOpenInquire(name);
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md cursor-pointer"
                 >
                   <span>Request Bulk Quote</span>
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </button>
               </div>
             </div>
           </div>
@@ -335,6 +346,13 @@ export default function Products() {
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
         settings={settings}
+      />
+
+      <ContactModal
+        isOpen={inquireModalOpen}
+        onClose={() => setInquireModalOpen(false)}
+        settings={settings}
+        initialProduct={inquireProductName}
       />
     </div>
   );
