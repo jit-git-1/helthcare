@@ -13,7 +13,9 @@ import {
   Menu,
   X,
   Building2,
-  Bell
+  Bell,
+  Images,
+  GraduationCap
 } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -38,7 +40,9 @@ export default function AdminLayout() {
   const navItems = [
     { label: 'Overview', path: '/admin', icon: LayoutDashboard },
     { label: 'Site Settings & Content', path: '/admin/settings', icon: Settings },
+    { label: 'Home Banners', path: '/admin/banners', icon: Images },
     { label: 'Manage Products', path: '/admin/products', icon: Package },
+    { label: 'Explore Learning', path: '/admin/classes', icon: GraduationCap },
     { label: 'Manage Partners', path: '/admin/partners', icon: Handshake },
     { label: 'Manage Services', path: '/admin/services', icon: Wrench },
     { label: 'Manage Testimonials', path: '/admin/testimonials', icon: MessageSquareQuote },

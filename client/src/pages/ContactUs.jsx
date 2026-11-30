@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api';
+import { toastr } from '../utils/notify';
+import { PHONE_PATTERN, PHONE_ERROR, sanitizePhone, isValidPhone } from '../utils/phone';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { 
@@ -55,16 +57,24 @@ export default function ContactUs() {
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
+    if (!isValidPhone(formData.phone)) {
+      setError(PHONE_ERROR);
+      toastr.warning(PHONE_ERROR);
+      return;
+    }
     setSubmitting(true);
     setError('');
 
     try {
       await api.post('/inquiries', formData);
       setSuccess(true);
+      toastr.success('Your message has been sent successfully! Our team will contact you shortly.');
       setFormData({ name: '', email: '', phone: '', message: '' });
       setTimeout(() => setSuccess(false), 4000);
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to send message. Please try again.');
+      const errMsg = err.response?.data?.error || 'Failed to send message. Please try again.';
+      setError(errMsg);
+      toastr.error(errMsg);
     } finally {
       setSubmitting(false);
     }
@@ -78,9 +88,12 @@ export default function ContactUs() {
     try {
       await api.post('/newsletter', { email: newsletterEmail });
       setNewsletterSuccess(true);
+      toastr.success('Thank you for subscribing to our pharmaceutical updates!');
       setNewsletterEmail('');
       setTimeout(() => setNewsletterSuccess(false), 4000);
     } catch (err) {
+      const errMsg = err.response?.data?.error || 'Failed to subscribe to newsletter.';
+      toastr.error(errMsg);
       console.error('Newsletter error:', err);
     } finally {
       setNewsletterSubmitting(false);
@@ -267,9 +280,15 @@ export default function ContactUs() {
                   <div>
                     <input
                       type="tel"
-                      placeholder="Phone Number (Optional)"
+                      required
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      maxLength={10}
+                      pattern={PHONE_PATTERN}
+                      title={PHONE_ERROR}
+                      placeholder="Phone Number (10 digits)"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, phone: sanitizePhone(e.target.value) })}
                       className="w-full px-5 py-3.5 bg-white text-slate-800 placeholder-slate-400 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-cyan-200 shadow-xs"
                     />
                   </div>

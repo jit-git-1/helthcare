@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api';
+import { swal, toastr } from '../../utils/notify';
 import { 
   Plus, 
   Edit, 
@@ -87,14 +88,19 @@ export default function AdminServices() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this service?')) return;
+    const service = services.find((s) => s.id === id);
+    const confirmed = await swal.confirm(
+      'Delete Service?',
+      `Are you sure you want to delete "${service?.title || 'this service'}"? This action cannot be undone.`,
+      'Yes, Delete'
+    );
+    if (!confirmed) return;
     try {
       await api.delete(`/services/${id}`);
-      setMessage('Service deleted successfully');
+      toastr.success('Service deleted successfully');
       loadServices();
-      setTimeout(() => setMessage(''), 3000);
     } catch (err) {
-      alert('Failed to delete service: ' + err.message);
+      swal.error('Delete Failed', err.response?.data?.error || err.message);
     }
   };
 
@@ -104,16 +110,16 @@ export default function AdminServices() {
     try {
       if (editingService) {
         await api.put(`/services/${editingService.id}`, formData);
-        setMessage('Service updated successfully');
+        toastr.success('Service updated successfully');
       } else {
         await api.post('/services', formData);
-        setMessage('Service created successfully');
+        toastr.success('Service created successfully');
       }
       setIsModalOpen(false);
       loadServices();
-      setTimeout(() => setMessage(''), 3000);
     } catch (err) {
-      alert('Failed to save service: ' + err.message);
+      const errMsg = err.response?.data?.error || err.message || 'Failed to save service';
+      swal.error('Save Failed', errMsg);
     } finally {
       setSaving(false);
     }

@@ -47,6 +47,18 @@ async function initDatabase() {
 
     // 3. Partners Table
     await pool.query(`
+      CREATE TABLE IF NOT EXISTS hero_banners (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        image_url VARCHAR(500) NOT NULL,
+        title TEXT,
+        subtitle TEXT,
+        sort_order INT DEFAULT 0,
+        is_active TINYINT(1) DEFAULT 1,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await pool.query(`
       CREATE TABLE IF NOT EXISTS partners (
         id INT PRIMARY KEY AUTO_INCREMENT,
         name VARCHAR(255) NOT NULL,
@@ -144,7 +156,7 @@ async function initDatabase() {
           'Delivering Better Health Through Reliable Medicine Distribution',
           'Your Trusted Partner in Pharmaceutical Distribution & Healthcare Solutions',
           'Explore More',
-          'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=80',
+          '/pharmacy-shelf.jpg',
           'About Us',
           'Committed to Better Healthcare',
           'We are a leading pharmaceutical distribution company dedicated to ensuring timely and reliable supply of high quality medicines across the country. With a strong distribution network and trusted partnerships, we strive to support healthcare providers and patients alike.',

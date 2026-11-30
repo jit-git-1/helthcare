@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
-import { Mail, Phone, Building, User, Send, CheckCircle2, AlertCircle, X, Sparkles, Package } from 'lucide-react';
+import { toastr } from '../utils/notify';
+import { PHONE_PATTERN, PHONE_ERROR, sanitizePhone, isValidPhone } from '../utils/phone';
+import { Mail, Phone, Building, User, Send, CheckCircle2, AlertCircle, X, Sparkles, Package, HelpCircle } from 'lucide-react';
 
-export default function ContactModal({ isOpen, onClose, settings, initialProduct = '' }) {
+export default function ContactModal({ 
+  isOpen, 
+  onClose, 
+  settings, 
+  initialProduct = '', 
+  initialService = '',
+  initialMessage = '' 
+}) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,13 +25,21 @@ export default function ContactModal({ isOpen, onClose, settings, initialProduct
 
   useEffect(() => {
     if (isOpen) {
-      if (initialProduct) {
+      if (initialService) {
         setFormData({
           name: '',
           email: '',
           phone: '',
           company: '',
-          message: `Inquiry for ${initialProduct}: Please share bulk pricing, minimum order quantities, and batch availability.`
+          message: initialMessage || `Inquiry regarding ${initialService}: Please provide consultation details and assistance.`
+        });
+      } else if (initialProduct) {
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          message: initialMessage || `Inquiry for ${initialProduct}: Please share bulk pricing, minimum order quantities, and batch availability.`
         });
       } else {
         setFormData({
@@ -36,24 +53,32 @@ export default function ContactModal({ isOpen, onClose, settings, initialProduct
       setError('');
       setSuccess(false);
     }
-  }, [isOpen, initialProduct]);
+  }, [isOpen, initialProduct, initialService, initialMessage]);
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!isValidPhone(formData.phone)) {
+      setError(PHONE_ERROR);
+      toastr.warning(PHONE_ERROR);
+      return;
+    }
     setSubmitting(true);
     setError('');
 
     try {
       await api.post('/inquiries', formData);
       setSuccess(true);
+      toastr.success('Inquiry submitted successfully! Our team will contact you shortly.');
       setTimeout(() => {
         setSuccess(false);
         onClose();
       }, 3000);
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to submit inquiry. Please try again.');
+      const errMsg = err.response?.data?.error || 'Failed to submit inquiry. Please try again.';
+      setError(errMsg);
+      toastr.error(errMsg);
     } finally {
       setSubmitting(false);
     }
@@ -79,7 +104,12 @@ export default function ContactModal({ isOpen, onClose, settings, initialProduct
 
         {/* Modal Header */}
         <div className="text-center mb-6 pt-2">
-          {initialProduct ? (
+          {initialService ? (
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold shadow-xs mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+              <span>Service Inquiry: {initialService}</span>
+            </div>
+          ) : initialProduct ? (
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold shadow-xs mb-2">
               <Package className="w-3.5 h-3.5 text-teal-600" />
               <span>Product Inquiry: {initialProduct}</span>
@@ -92,10 +122,16 @@ export default function ContactModal({ isOpen, onClose, settings, initialProduct
           )}
 
           <h3 className="text-2xl font-extrabold text-[#0a2540] tracking-tight">
-            {initialProduct ? `Inquire About ${initialProduct}` : 'Contact With Us'}
+            {initialService 
+              ? `Inquire: ${initialService}` 
+              : initialProduct 
+              ? `Inquire About ${initialProduct}` 
+              : 'Contact With Us'}
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-            {initialProduct 
+            {initialService
+              ? `Send your inquiry regarding ${initialService}. Our healthcare team will reach out to you promptly.`
+              : initialProduct 
               ? 'Send your inquiry for this medicine. Our pharmaceutical distribution team will reply with wholesale quotes.' 
               : 'Fill out the details below. Our healthcare distribution team will reach out to you promptly.'}
           </p>
@@ -108,7 +144,7 @@ export default function ContactModal({ isOpen, onClose, settings, initialProduct
             </div>
             <h4 className="text-lg font-extrabold text-[#0a2540]">Inquiry Submitted!</h4>
             <p className="text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
-              Your inquiry has been successfully sent to the admin team. We will review and contact you shortly.
+              Your inquiry has been successfully sent to our team. We will review and contact you shortly.
             </p>
           </div>
         ) : (
@@ -120,101 +156,101 @@ export default function ContactModal({ isOpen, onClose, settings, initialProduct
               </div>
             )}
 
-            {/* Name Field */}
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Full Name <span className="text-red-500">*</span>
+                Your Full Name *
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   required
                   placeholder="e.g. Dr. Rajesh Kumar"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-100 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500 focus:bg-white transition-all text-slate-800"
                 />
               </div>
             </div>
 
-            {/* Email & Phone Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                  Email Address <span className="text-red-500">*</span>
+                  Email Address *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="email"
                     required
-                    placeholder="name@hospital.com"
+                    placeholder="doctor@hospital.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-100 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500 focus:bg-white transition-all text-slate-800"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                  Phone Number
+                  Phone Number *
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="tel"
-                    placeholder="+91 98765 43210"
+                    required
+                    pattern={PHONE_PATTERN}
+                    title={PHONE_ERROR}
+                    placeholder="10-digit mobile number"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-100 transition-all"
+                    onChange={(e) => setFormData({ ...formData, phone: sanitizePhone(e.target.value) })}
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500 focus:bg-white transition-all text-slate-800"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Organization / Pharmacy */}
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Pharmacy / Hospital / Organization
+                Pharmacy / Hospital / Clinic Name (Optional)
               </label>
               <div className="relative">
-                <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
-                  placeholder="e.g. Apex Health Clinic, City Pharmacy"
+                  placeholder="e.g. Apollo Pharmacy, City Care Clinic"
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-100 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500 focus:bg-white transition-all text-slate-800"
                 />
               </div>
             </div>
 
-            {/* Message Field */}
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Message / Requirements <span className="text-red-500">*</span>
+                Inquiry Message / Requirements *
               </label>
               <textarea
                 rows="3"
                 required
-                placeholder="Mention product quantities, delivery area, or inquiry details..."
+                placeholder="Mention specific requirements, quantity, delivery location..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-100 transition-all resize-none"
-              ></textarea>
+                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500 focus:bg-white transition-all text-slate-800 resize-none leading-relaxed"
+              />
             </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-sm hover:shadow-lg active:scale-98"
-            >
-              <Send className="w-4 h-4" />
-              <span>{submitting ? 'Submitting to Admin...' : 'Submit Inquiry'}</span>
-            </button>
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full font-bold text-white bg-gradient-to-r from-teal-500 via-teal-600 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-md shadow-teal-500/25 transition-all hover:shadow-lg hover:shadow-teal-500/35 active:scale-98 cursor-pointer disabled:opacity-50 text-sm"
+              >
+                <Send className="w-4 h-4" />
+                <span>{submitting ? 'Submitting Inquiry...' : 'Submit Inquiry'}</span>
+              </button>
+            </div>
           </form>
         )}
       </div>

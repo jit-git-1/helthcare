@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api';
+import { swal, toastr } from '../../utils/notify';
 import { Mail, Phone, Building, Trash2, CheckCircle2, Clock, Inbox, AlertCircle } from 'lucide-react';
 
 export default function AdminInquiries() {
@@ -26,23 +27,27 @@ export default function AdminInquiries() {
   const handleStatusChange = async (id, status) => {
     try {
       await api.put(`/inquiries/${id}`, { status });
-      setMessage(`Inquiry marked as ${status}`);
+      toastr.success(`Inquiry marked as ${status}`);
       loadInquiries();
-      setTimeout(() => setMessage(''), 3000);
     } catch (err) {
-      alert('Failed to update status: ' + err.message);
+      swal.error('Update Failed', err.response?.data?.error || err.message);
     }
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Delete this inquiry?')) return;
+    const inquiry = inquiries.find((i) => i.id === id);
+    const confirmed = await swal.confirm(
+      'Delete Inquiry?',
+      `Are you sure you want to delete inquiry from "${inquiry?.name || 'this contact'}"? This action cannot be undone.`,
+      'Yes, Delete'
+    );
+    if (!confirmed) return;
     try {
       await api.delete(`/inquiries/${id}`);
-      setMessage('Inquiry deleted successfully');
+      toastr.success('Inquiry deleted successfully');
       loadInquiries();
-      setTimeout(() => setMessage(''), 3000);
     } catch (err) {
-      alert('Failed to delete inquiry: ' + err.message);
+      swal.error('Delete Failed', err.response?.data?.error || err.message);
     }
   };
 

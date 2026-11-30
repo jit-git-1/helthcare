@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api';
+import { toastr } from '../../utils/notify';
 import { Save, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 
 export default function AdminSettings() {
@@ -55,9 +56,12 @@ export default function AdminSettings() {
     try {
       await api.put('/site-settings', formData);
       setSuccess(true);
+      toastr.success('Site settings and home content updated successfully!');
       setTimeout(() => setSuccess(false), 3000);
     } catch (err) {
-      setError('Failed to save settings: ' + (err.response?.data?.error || err.message));
+      const errMsg = 'Failed to save settings: ' + (err.response?.data?.error || err.message);
+      setError(errMsg);
+      toastr.error(errMsg);
     } finally {
       setSaving(false);
     }

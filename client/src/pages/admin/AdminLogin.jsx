@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../../api';
+import { toastr } from '../../utils/notify';
 import { Lock, User, ArrowRight, Building2, AlertCircle } from 'lucide-react';
 
 export default function AdminLogin() {
@@ -19,9 +20,12 @@ export default function AdminLogin() {
       const res = await api.post('/auth/login', { username, password });
       localStorage.setItem('admin_token', res.data.token);
       localStorage.setItem('admin_user', JSON.stringify(res.data.user));
+      toastr.success(`Welcome back, ${res.data.user?.name || 'Administrator'}!`);
       navigate('/admin');
     } catch (err) {
-      setError(err.response?.data?.error || 'Invalid credentials. Default: admin / admin123');
+      const errMsg = err.response?.data?.error || 'Invalid credentials. Default: admin / admin123';
+      setError(errMsg);
+      toastr.error(errMsg);
     } finally {
       setLoading(false);
     }

@@ -6,3 +6,93 @@
     margin: 0;
   }
 }
+
+/* Home banner slider: text fades in when the slide changes */
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SweetAlert2 & Toastr Healthcare Theme Overrides */
+.swal2-container {
+  z-index: 99999 !important;
+}
+
+/* Toastr Toast Card */
+.swal2-toastr-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05) !important;
+  padding: 0.875rem 1.25rem !important;
+  font-family: inherit !important;
+}
+
+.swal2-toastr-title {
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+
+.swal2-toastr-body {
+  font-size: 0.8125rem !important;
+  color: #64748b !important;
+  margin: 0.25rem 0 0 0 !important;
+}
+
+.swal2-toastr-progress {
+  background: #00959e !important;
+  height: 3px !important;
+}
+
+/* SweetAlert Modal Dialog */
+.swal-custom-modal {
+  border-radius: 1.5rem !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+  border: 1px solid #f1f5f9 !important;
+  padding: 1.75rem !important;
+  font-family: inherit !important;
+}
+
+.swal-custom-title {
+  font-size: 1.375rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  padding-top: 0.5rem !important;
+}
+
+.swal-custom-text {
+  font-size: 0.9375rem !important;
+  color: #64748b !important;
+  line-height: 1.5 !important;
+  margin-top: 0.5rem !important;
+}
+
+.swal-custom-btn-confirm {
+  border-radius: 9999px !important;
+  padding: 0.625rem 1.75rem !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.swal-custom-btn-cancel {
+  border-radius: 9999px !important;
+  padding: 0.625rem 1.75rem !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+.swal-custom-btn-cancel:hover {
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}

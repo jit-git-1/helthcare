@@ -10,6 +10,7 @@ export default function Navbar({ settings, onContactClick }) {
   const isProductPage = location.pathname === '/products';
   const isAboutPage = location.pathname === '/about-us' || location.pathname === '/about';
   const isContactPage = location.pathname === '/contact-us' || location.pathname === '/contact';
+  const isLearningPage = location.pathname.startsWith('/explore-learning');
 
   const handleOpenContact = () => {
     if (onContactClick) {
@@ -43,10 +44,21 @@ export default function Navbar({ settings, onContactClick }) {
               <Link 
                 to="/" 
                 className={`text-sm font-semibold transition-colors ${
-                  !isAboutPage && !isContactPage && !isProductPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
+                  !isAboutPage && !isContactPage && !isProductPage && !isLearningPage ? 'text-teal-600' : 'text-slate-600 hover:text-teal-600'
                 }`}
               >
                 Home
+              </Link>
+
+              <Link 
+                to="/about-us" 
+                className={`text-sm font-semibold transition-colors ${
+                  isAboutPage 
+                    ? 'text-teal-600 pb-1 border-b-2 border-teal-600' 
+                    : 'text-slate-600 hover:text-teal-600'
+                }`}
+              >
+                About Us
               </Link>
 
               <Link 
@@ -68,14 +80,14 @@ export default function Navbar({ settings, onContactClick }) {
               </a>
 
               <Link 
-                to="/about-us" 
+                to="/explore-learning" 
                 className={`text-sm font-semibold transition-colors ${
-                  isAboutPage 
+                  isLearningPage 
                     ? 'text-teal-600 pb-1 border-b-2 border-teal-600' 
                     : 'text-slate-600 hover:text-teal-600'
                 }`}
               >
-                About Us
+                Explore Learning
               </Link>
 
               <Link 
