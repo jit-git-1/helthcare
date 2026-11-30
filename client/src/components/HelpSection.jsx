@@ -51,7 +51,7 @@ export default function HelpSection({ onSelectService }) {
       title: 'Health Packages',
       subtitle: 'Preventive health checkup packages.',
       icon: HeartPulse,
-      iconBg: 'bg-[#e3f2fa]',
+      iconBg: 'bg-[#e3f2fa]', 
       iconColor: 'text-[#0284c7]',
       message: 'Inquiry for Health Packages: Please share details, pricing, and coverage for preventive health checkup packages.'
     }
